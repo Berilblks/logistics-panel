@@ -1,0 +1,40 @@
+<h2>Sipariş Detay</h2>
+
+<div *ngIf="updateMessage" class="update-message">
+  {{ updateMessage }}
+</div>
+
+<div *ngIf="order; else notFound" class="detail-card"></div>
+
+<div *ngIf="order; else notFound" class="detail-card">
+  <p><strong>Sipariş No:</strong> {{ order.orderNo }}</p>
+  <p><strong>Müşteri Adı:</strong> {{ order.customerName }}</p>
+  <p><strong>Telefon:</strong> {{ order.phone }}</p>
+  <p><strong>Adres:</strong> {{ order.address }}</p>
+  <p><strong>Ürün:</strong> {{ order.productName }}</p>
+  <p><strong>Adet:</strong> {{ order.quantity }}</p>
+  <p><strong>Kargo Firması:</strong> {{ order.cargoCompany }}</p>
+  <p><strong>Takip Kodu:</strong> {{ order.trackingCode }}</p>
+  <p><strong>Durum:</strong> {{ order.status }}</p>
+  <p><strong>Tarih:</strong> {{ order.createdDate }}</p>
+  <hr />
+  <label>
+    Durum Güncelle :
+    <select [(ngModel)] ="selectedStatus" class="selected-status">
+      <option value="Hazırlanıyor">Hazırlanıyor</option>
+      <option value="Transer Merkezinde">Transfer Merkezinde</option>
+      <option value="Dağıtıma Çıktı">Dağıtıma Çıktı</option>
+      <option value="Teslim Edildi">Teslim Edildi</option>
+    </select>
+  </label>
+
+  <button class="update-btn" (click)="updateStatus()">
+    Güncelle
+  </button>
+
+</div>
+
+
+<ng-template #notFound>
+  <p>Sipariş Bulunamadı</p>
+</ng-template>

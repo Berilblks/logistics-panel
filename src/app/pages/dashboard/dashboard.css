@@ -1,0 +1,57 @@
+:host {
+  display: block;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+  .card h3 {
+    margin: 0 0 10px 0;
+    font-size: 18px;
+    color: black;
+  }
+
+  .card p {
+    margin: 0;
+    font-size: 25px;
+    font-weight: bold;
+  }
+
+.recent-section {
+  display: block;
+  width: 250%;
+  margin-top: 40px;
+  clear: both;
+}
+
+.recent-title {
+  margin: 0 0 15px 0;
+}
+
+.recent-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+  .recent-table th,
+  .recent-table td {
+    padding: 12px;
+    border: 1px solid #e5e7eb;
+    text-align: left;
+  }
+
+  .recent-table th {
+    background: #f3f4f6;
+  }

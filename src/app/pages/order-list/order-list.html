@@ -1,0 +1,43 @@
+<h2>Sipariş Listesi</h2>
+
+<div *ngIf="deleteMessage" class="delete-message">
+  {{ deleteMessage }}
+</div>
+
+<div class="search-box">
+  <input type="text"
+         [(ngModel)]="searchText"
+         (ngModelChange)="onSearchChange()"
+         placeholder="Müşteri veya sipariş numarası ara" >
+</div>
+
+<table class="orders-table">
+  <thead>
+    <tr>
+      <th>Sipariş No</th>
+      <th>Müşteri Adı</th>
+      <th>Ürün</th>
+      <th>Kargo</th>
+      <th>Durum</th>
+      <th>Tarih</th>
+      <th>İşlem</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let order of filteredOrders">
+      <td>{{ order.orderNo }}</td>
+      <td>{{ order.customerName }}</td>
+      <td>{{ order.productName}}</td>
+      <td>{{ order.cargoCompany}}</td>
+      <td>
+        <span [ngClass]="getStatausClass(order.status)">
+          {{ order.status }}
+        </span>
+      </td>
+      <td>{{ order.createdDate }}</td>
+      <td>
+        <a [routerLink]="['/orders', order.id]">Detay</a>
+        <button class="delete-btn" (click)="deleteOrder(order.id)">Sil</button>
+      </td>
+    </tr>
+  </tbody>

@@ -1,0 +1,49 @@
+<h2>Dashboard</h2>
+
+<div class="cards">
+  <div class="card">
+    <h3>Toplam Sipariş</h3>
+    <p>{{ totalOrders }}</p>
+  </div>
+
+  <div class="card">
+    <h3>Hazırlanıyor</h3>
+    <p>{{ preparingCount }}</p>
+  </div>
+  <div class="card">
+    <h3>Transfer Merkezinde</h3>
+    <p>{{ transferCount }}</p>
+  </div>
+  <div class="card">
+    <h3>Dağıtıma Çıktı</h3>
+    <p>{{ shippedCount }}</p>
+  </div>
+  <div class="card">
+    <h3>Teslim Edildi</h3>
+    <p>{{ deliveredCount }}</p>
+  </div>
+
+  <div class=" recent-section">
+    <h3 class="recent-title">Son Eklenen Siparişler</h3>
+    <table class="recent-table">
+      <thead>
+        <tr>
+          <th>Sipariş No</th>
+          <th>Müşteri</th>
+          <th>Ürün</th>
+          <th>Durum</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let order of recentOrders">
+          <td>{{ order.orderNo }}</td>
+          <td>{{ order.customerName }}</td>
+          <td>{{ order.productName }}</td>
+          <td>{{ order.status }}</td>
+        </tr>
+      </tbody>
+
+    </table>
+  </div>
+</div>

@@ -1,0 +1,23 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+
+import { TrackingComponent } from './tracking';
+
+describe('Tracking', () => {
+  let component: TrackingComponent;
+  let fixture: ComponentFixture<TrackingComponent>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [TrackingComponent]
+    })
+    .compileComponents();
+
+    fixture = TestBed.createComponent(TrackingComponent);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});

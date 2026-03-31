@@ -1,0 +1,56 @@
+<h2>Yeni Sipariş</h2>
+
+<div *ngIf="successMessage" class="success-message">
+  {{ successMessage }}
+</div>
+
+<form [formGroup]="orderForm" (ngSubmit)="onSubmit()" class="order-form">
+
+  <label>
+    Müşteri Adı
+    <input type="text" formControlName="customerName">
+  </label>
+
+  <label>
+    Telefon
+    <input type="text" formControlName="phone">
+  </label>
+
+  <label>
+    Adres
+    <textarea formControlName="address"></textarea>
+  </label>
+
+  <label>
+    Ürün Adı
+    <input type="text" formControlName="productName">
+  </label>
+
+  <label>
+    Adet
+    <input type="number" formControlName="quantity">
+  </label>
+
+  <label>
+    Kargo Firması
+    <input type="text" formControlName="cargoCompany">
+  </label>
+
+  <label>
+    Takip Kodu
+    <input type="text" formControlName="trackingCode">
+  </label>
+
+  <label>
+    Durum
+    <select formControlName="status">
+      <option value="Hazırlanıyor">Hazırlanıyor</option>
+      <option value="Transfer Merkezinde">Transfer Merkezinde</option>
+      <option value="Dağıtıma Çıktı">Dağıtıma Çıktı</option>
+      <option value="Teslim Edildi">Teslim Edildi</option>
+    </select>
+  </label>
+
+  <button type="submit">Kaydet</button>
+
+</form>
